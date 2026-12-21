@@ -1,42 +1,42 @@
 {
   "schemaVersion": "1.0",
   "registry": "stokerhq",
-  "serial": 6,
-  "generated": "2026-11-14T04:52:19Z",
-  "expires": "2026-12-14T04:52:19Z",
+  "serial": 7,
+  "generated": "2026-12-21T18:32:00Z",
+  "expires": "2027-01-20T18:32:00Z",
   "index": {
-    "sha256": "e6d824b5db5c04bd59629b31bb3d41b24800a9ed444eb729a3ff9ce3c96f751d",
-    "size": 6528
+    "sha256": "26e7481eb3db2d0fb2c33b0dff8302c3da91498d14d96707b573bb7bcc844b4c",
+    "size": 6530
   },
   "plugins": [
     {
       "key": "app.stokerhq.bepinex",
-      "sha256": "2f7b28183a53e06dcc2e15307b4a743e5fb80cc082ce7a698d71598b4184ed60",
+      "sha256": "7dc9848715c592d977302ffd45cc64e950ce3e3f6d15ae89727b46b37096f408",
       "size": 2796
     },
     {
       "key": "app.stokerhq.child-bootstrap",
-      "sha256": "94651bf1f3e3fe65f87ac1d7b66e23eacded1d8ef9072cc048bd698311e21ea6",
+      "sha256": "f540fd941c8e2f3ab0aa8387a35c8afa75347f4384dc729155e7488ba91574b0",
       "size": 7184
     },
     {
       "key": "app.stokerhq.file-signature",
-      "sha256": "9f4cf5d76c4d6ff4cbd9720017ebda9b78e1d5e4ad046ff94ba171d4d2d1b086",
+      "sha256": "4b827e87cfa25fa85d860f0fa84b8ced84652e763f909b611edec15bf199842e",
       "size": 8407
     },
     {
       "key": "app.stokerhq.library-redirect",
-      "sha256": "5b8c6f3cc3fd422206f13a35f7b318afbcf9bd8664e7a3e3b6f683a773f60e9e",
+      "sha256": "3cc6a487391acde62355da23e0cc6a5a8b371092bd40d857fd63c554f0c06b49",
       "size": 3818
     },
     {
       "key": "app.stokerhq.mapped-steam",
-      "sha256": "32f5730f1b3ad64d930b5930fdad13dc5ec6eb612203e38bf782f21fedba7957",
+      "sha256": "803b004247409a6ee6ec8c1a0ccca3692573e2774ecdc4925cb0e19fa10e2f3f",
       "size": 3550
     },
     {
       "key": "app.stokerhq.peacock",
-      "sha256": "990668a7517351af62a3ba86290124aae5187e01f43e6ad1ab4977295cf7da11",
+      "sha256": "9ace5e8d558fad41ff42d427097fc1417d46172be83ce580b6f1b427bfeff273",
       "size": 8034
     }
   ]
