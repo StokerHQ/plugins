@@ -3,7 +3,7 @@ schemaVersion: "1.0"
 key: app.stokerhq.library-redirect
 kind: hook
 name: "Library load redirect"
-description: "Redirects a named DLL load to a Stoker-provided replacement in the launcher's runtime folder, so a game never needs the original redistributable installed. Inert until that replacement ships."
+description: "Redirects named DLL loads to Stoker-provided replacements in the launcher's runtime folder, so a game never needs the original redistributables installed. A redirect is inert until its replacement ships."
 authors: ["StokerHQ"]
 license: AGPL-3.0-or-later
 homepage: "https://github.com/StokerHQ/library-redirect-plugin"
