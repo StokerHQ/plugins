@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0",
   "registry": "stokerhq",
-  "serial": 7,
+  "serial": 8,
   "plugin": {
     "schemaVersion": "1.0",
     "key": "app.stokerhq.library-redirect",
     "kind": "hook",
     "name": "Library load redirect",
-    "description": "Redirects a named DLL load to a Stoker-provided replacement in the launcher's runtime folder, so a game never needs the original redistributable installed. Inert until that replacement ships.",
+    "description": "Redirects named DLL loads to Stoker-provided replacements in the launcher's runtime folder, so a game never needs the original redistributables installed. A redirect is inert until its replacement ships.",
     "authors": [
       "StokerHQ"
     ],
@@ -98,6 +98,123 @@
           "sha256": "d7aee20a605c50d00c6c2d4fbe73d4f40c76e8c6d7f72341a03df8d7c0f0094e",
           "blake3": "faa8493d5fe4d082797ec021b223e56c58d77537136dd854cdf86b203d0801e7",
           "url": "https://github.com/StokerHQ/library-redirect-plugin/releases/download/v0.1.0/library-redirect-windows-x86.dll"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "key": "app.stokerhq.library-redirect",
+      "version": "0.2.0",
+      "kind": "hook",
+      "release": {
+        "repository": "https://github.com/StokerHQ/library-redirect-plugin",
+        "tag": "v0.2.0"
+      },
+      "source": {
+        "repository": "https://github.com/StokerHQ/library-redirect-plugin",
+        "commit": "3239d1b7f759315b9b8438f2200872dd559c8c27"
+      },
+      "signature": {
+        "publisher": "stokerhq",
+        "algorithm": "ecdsa-p256-sha256",
+        "value": "ADlcg6lQOAw9yygTvqD8MGqigGI9UolmhSS9l14ZDXg0yCh+ppqRRd95jfD/QwSG1M5c5oYsFEBGOipZIy1NLw=="
+      },
+      "released": "2026-12-23",
+      "notes": "- Several redirects: the new `redirects` option is a list of `match` and `replace` pairs, up to 32.\n- A redirect whose replacement is not in the runtime folder is skipped, and the others still apply.\n- The single `match` and `replace` of 0.1.0 still work, as one more redirect, so existing settings carry over.\n- A file name matched twice, half a pair, or no redirect at all is refused, with the reason in the log.\n- Needs a Stoker server that supports lists of groups in plugin options; an older one refuses the upload.\n",
+      "abi": 1,
+      "hosts": [
+        "steamworks",
+        "ubisoft",
+        "galaxy",
+        "eos"
+      ],
+      "manifestSha256": "915dafa59aa47d9ace2c7280f8a6c9eb6d134e123ff84cdf6875577087de32ed",
+      "config": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "redirects": {
+            "type": "array",
+            "title": "Redirects",
+            "maxItems": 32,
+            "description": "The DLL loads to redirect. Each file name may be matched once; a redirect whose replacement is not in the runtime folder is skipped and the others still apply.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "match": {
+                  "type": "string",
+                  "title": "Match",
+                  "minLength": 1,
+                  "pattern": "^[^\\\\/:]+$",
+                  "description": "File name of the DLL whose load to catch, matched on the file name component, case-insensitively.",
+                  "examples": [
+                    "socialclub.dll"
+                  ]
+                },
+                "replace": {
+                  "type": "string",
+                  "title": "Replace with",
+                  "minLength": 1,
+                  "pattern": "^[^\\\\/:]+$",
+                  "description": "File name of the replacement DLL in the launcher's runtime folder to load instead.",
+                  "examples": [
+                    "stoker_socialclub.dll"
+                  ]
+                }
+              },
+              "required": [
+                "match",
+                "replace"
+              ]
+            }
+          },
+          "match": {
+            "type": "string",
+            "title": "Match (single redirect)",
+            "minLength": 1,
+            "pattern": "^[^\\\\/:]+$",
+            "description": "From 0.1.0, which had one redirect: works as one more entry of Redirects. Leave empty in a new setup.",
+            "examples": [
+              "socialclub.dll"
+            ]
+          },
+          "replace": {
+            "type": "string",
+            "title": "Replace with (single redirect)",
+            "minLength": 1,
+            "pattern": "^[^\\\\/:]+$",
+            "description": "The replacement for the single Match above; the two go together.",
+            "examples": [
+              "stoker_socialclub.dll"
+            ]
+          },
+          "process": {
+            "type": "string",
+            "title": "Process",
+            "pattern": "^[^\\\\/:]+$",
+            "description": "File name of the executable to act in (e.g. GTA5_Enhanced.exe); absent means every process the modules enter."
+          }
+        }
+      },
+      "files": [
+        {
+          "os": "windows",
+          "architecture": "x64",
+          "fileName": "library-redirect-windows-x64.dll",
+          "size": 168448,
+          "sha256": "ae4c25a8fbf5ea3a90488b2a6b3c57c496ca699bec5e87dedd10a9ab052f9d67",
+          "blake3": "a44659f267c2fad0edc096e21cad3447e30fa277ee8e55164b2e4a951ed8bdcd",
+          "url": "https://github.com/StokerHQ/library-redirect-plugin/releases/download/v0.2.0/library-redirect-windows-x64.dll"
+        },
+        {
+          "os": "windows",
+          "architecture": "x86",
+          "fileName": "library-redirect-windows-x86.dll",
+          "size": 129024,
+          "sha256": "bdbe478b583c0c71e31705911952cc22e33cb4a62699d91ddc5da9ffa8357776",
+          "blake3": "95d9976769e167a66074899c00a1e633beaeb4c3804feac629dff5cf5adc41a3",
+          "url": "https://github.com/StokerHQ/library-redirect-plugin/releases/download/v0.2.0/library-redirect-windows-x86.dll"
         }
       ]
     }
